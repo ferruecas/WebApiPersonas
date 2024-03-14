@@ -78,18 +78,18 @@ namespace WebApiPersonas.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
-            // Buscar la persona por su ID
-            var persona = await _context.Persona.FindAsync(id);
-            if (persona == null)
+
+            try
             {
-                return NotFound();
+                Persona persona = await _personaService.DeletePersonas(id);
+
+                return CreatedAtAction(nameof(GetPersona), new { id = persona.Nombres }, persona);
             }
+            catch (Exception ex)
+            {
 
-            // Eliminar la persona de la base de datos
-            _context.Persona.Remove(persona);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
+                return Conflict(ex.Message);
+            } 
         }
 
     }
