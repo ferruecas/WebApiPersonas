@@ -18,7 +18,10 @@ namespace WebApiPersonas.Controllers
         [HttpGet]
         public async Task<IEnumerable<Comuna>> Get()
         {
-            return await _context.Comuna.ToListAsync();
+
+            var comunas = await _context.Comuna.ToListAsync();
+            var comunaSinDuplicados = new HashSet<Comuna>(comunas);
+            return comunaSinDuplicados;
         }        
     }
 }

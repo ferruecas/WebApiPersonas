@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace WebApiPersonas.Models;
 
@@ -20,10 +18,12 @@ public partial class PruebaTecnicaContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Persona>().HasIndex(v => v.Id).IsUnique();
-        modelBuilder.Entity<Comuna>().HasIndex(v => v.Codigo).IsUnique();
-        modelBuilder.Entity<Ciudad>().HasIndex(v => v.Codigo).IsUnique();
         modelBuilder.Entity<Region>().HasIndex(v => v.Codigo).IsUnique();
         modelBuilder.Entity<Sexo>().HasIndex(v => v.Codigo).IsUnique();
+        modelBuilder.Entity<Ciudad>()
+        .HasKey(c => new { c.RegionCodigo, c.Codigo });
+        modelBuilder.Entity<Comuna>()
+        .HasKey(c => new { c.RegionCodigo, c.Codigo ,c.CiudadCodigo});
     }
 
 }

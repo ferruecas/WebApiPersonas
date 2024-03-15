@@ -1,9 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using WebApiPersonas.DTO;
 using WebApiPersonas.Models;
 using WebApiPersonas.Service;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace WebApiPersonas.Controllers
 {
@@ -49,13 +47,33 @@ namespace WebApiPersonas.Controllers
             try
             {
                Persona persona= await _personaService.PostPersonas(body);
+                return StatusCode(200, new
+                {                  
+                    response = new
+                    {
+                        menssage = "Creacion Exitosa.",
+                        code ="00",
+                        data = body,
+                    },                   
+                    timestamp = DateTime.UtcNow,                    
+                });
 
-                return CreatedAtAction(nameof(GetPersona), new { id = persona.Nombres }, persona);
             }
             catch (Exception ex)
             {
 
-                return Conflict(ex.Message);
+                return StatusCode(210, new
+                {
+
+                    response = new
+                    {
+                        menssage = ex.Message,
+                        code = "20",
+                        data = body,
+                    },
+                    timestamp = DateTime.UtcNow,
+
+                });
             }
 
         }
@@ -66,29 +84,67 @@ namespace WebApiPersonas.Controllers
             {
                 Persona persona = await _personaService.PutPersonas(id, body);
 
-                return CreatedAtAction(nameof(GetPersona), new { id = persona.Nombres }, persona);
+                return StatusCode(200, new
+                {
+                    response = new
+                    {
+                        menssage = "Persona Modificada Exitosamente.",
+                        code = "00",
+                        data = persona,
+                    },
+                    timestamp = DateTime.UtcNow,
+                });
             }
             catch (Exception ex)
             {
+                return StatusCode(210, new
+                {
 
-                return Conflict(ex.Message);
+                    response = new
+                    {
+                        menssage = ex.Message,
+                        code = "20",
+                        data = body,
+                    },
+                    timestamp = DateTime.UtcNow,
+
+                });
             }
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
-
             try
             {
                 Persona persona = await _personaService.DeletePersonas(id);
 
-                return CreatedAtAction(nameof(GetPersona), new { id = persona.Nombres }, persona);
+                return StatusCode(200, new
+                {
+                    response = new
+                    {
+                        menssage = "Persona eliminada Exitosamente.",
+                        code = "00",
+                        data = persona,
+                    },
+                    timestamp = DateTime.UtcNow,
+                });
+
             }
             catch (Exception ex)
             {
 
-                return Conflict(ex.Message);
+                return StatusCode(210, new
+                {
+
+                    response = new
+                    {
+                        menssage = ex.Message,
+                        code = "20",                        
+                    },
+                    timestamp = DateTime.UtcNow,
+
+                });
             } 
         }
 

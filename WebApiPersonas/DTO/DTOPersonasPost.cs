@@ -1,6 +1,4 @@
-﻿using WebApiPersonas.Models;
-
-namespace WebApiPersonas.DTO
+﻿namespace WebApiPersonas.DTO
 {
     public class DTOPersonasPost
     {       

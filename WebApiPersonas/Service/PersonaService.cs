@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System.CodeDom;
-using System.Data.Entity;
-using WebApiPersonas.DTO;
+﻿using WebApiPersonas.DTO;
 using WebApiPersonas.Models;
 
 namespace WebApiPersonas.Service
@@ -22,8 +19,6 @@ namespace WebApiPersonas.Service
             {
                 p.Id,
                 Run = $"{p.RunCuerpo}-{p.RunDigito}",
-                p.RunCuerpo,
-                p.RunDigito,
                 p.Nombres,
                 p.ApellidoPaterno,
                 p.ApellidoMaterno,
@@ -42,13 +37,11 @@ namespace WebApiPersonas.Service
 
         public async Task<Persona> PostPersonas(DTOPersonasPost body)
         {
-            // Verificar si el email ya existe en la base de datos
             if (_context.Persona.Any(p => p.Email == body.Email))
             {
                throw new Exception("El email ya existe en la base de datos.");
             }
 
-            // Verificar si el teléfono ya existe en la base de datos
             if ( _context.Persona.Any(p => p.Telefono == body.Telefono))
             {
                 throw new Exception("El teléfono ya existe en la base de datos.");
@@ -103,14 +96,12 @@ namespace WebApiPersonas.Service
             {
                 throw new Exception("La persona no existe en la Base de datos.");
             }
-            // Verificar si el email ya existe en la base de datos
-            if (_context.Persona.Any(p => p.Email == body.Email))
+            if (_context.Persona.Any(p => p.Email == body.Email && p.Id != id))
             {
                 throw new Exception("El email ya existe en la base de datos.");
             }
 
-            // Verificar si el teléfono ya existe en la base de datos
-            if (_context.Persona.Any(p => p.Telefono == body.Telefono))
+            if (_context.Persona.Any(p => p.Telefono == body.Telefono && p.Id != id))
             {
                 throw new Exception("El teléfono ya existe en la base de datos.");
             }
@@ -142,7 +133,6 @@ namespace WebApiPersonas.Service
         }
         public async Task<Persona> DeletePersonas(Guid id)
         {
-            // Buscar la persona por su ID
             var persona = await _context.Persona.FindAsync(id);
             if (persona == null)
             {

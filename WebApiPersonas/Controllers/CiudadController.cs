@@ -18,7 +18,7 @@ namespace WebApiPersonas.Controllers
         [HttpGet]
         public async Task<IEnumerable<Ciudad>> Get()
         {
-            return await _context.Ciudad.ToListAsync();
+            return await _context.Ciudad.OrderBy(c => c.Nombre).ToListAsync();
         }        
     }
 }

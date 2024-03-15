@@ -3,9 +3,6 @@
 public partial class Persona
 {
     public Guid Id { get; set; }
-
-    //public string? Run { get; set; }
-
     public int RunCuerpo { get; set; }
 
     public string RunDigito { get; set; } = null!;
@@ -34,7 +31,4 @@ public partial class Persona
 
     public string? Observaciones { get; set; }
 
-    //public Comuna? Comuna { get; set; }
-
-    //public Sexo SexoCodigoNavigation { get; set; } = null!;
 }
