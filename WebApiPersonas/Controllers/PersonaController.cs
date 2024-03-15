@@ -52,7 +52,7 @@ namespace WebApiPersonas.Controllers
                     response = new
                     {
                         menssage = "Creacion Exitosa.",
-                        code ="00",
+                        success = true,
                         data = body,
                     },                   
                     timestamp = DateTime.UtcNow,                    
@@ -62,13 +62,13 @@ namespace WebApiPersonas.Controllers
             catch (Exception ex)
             {
 
-                return StatusCode(210, new
+                return StatusCode(422, new
                 {
 
                     response = new
                     {
                         menssage = ex.Message,
-                        code = "20",
+                        success = false,
                         data = body,
                     },
                     timestamp = DateTime.UtcNow,
@@ -89,7 +89,7 @@ namespace WebApiPersonas.Controllers
                     response = new
                     {
                         menssage = "Persona Modificada Exitosamente.",
-                        code = "00",
+                        success = true,
                         data = persona,
                     },
                     timestamp = DateTime.UtcNow,
@@ -97,13 +97,13 @@ namespace WebApiPersonas.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(210, new
+                return StatusCode(422, new
                 {
 
                     response = new
                     {
                         menssage = ex.Message,
-                        code = "20",
+                        success = false,
                         data = body,
                     },
                     timestamp = DateTime.UtcNow,
@@ -124,7 +124,7 @@ namespace WebApiPersonas.Controllers
                     response = new
                     {
                         menssage = "Persona eliminada Exitosamente.",
-                        code = "00",
+                        success = true,
                         data = persona,
                     },
                     timestamp = DateTime.UtcNow,
@@ -134,13 +134,13 @@ namespace WebApiPersonas.Controllers
             catch (Exception ex)
             {
 
-                return StatusCode(210, new
+                return StatusCode(422, new
                 {
 
                     response = new
                     {
                         menssage = ex.Message,
-                        code = "20",                        
+                        success = false,
                     },
                     timestamp = DateTime.UtcNow,
 
