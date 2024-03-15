@@ -37,6 +37,7 @@ namespace WebApiPersonas.Service
 
         public async Task<Persona> PostPersonas(DTOPersonasPost body)
         {
+           
             if (_context.Persona.Any(p => p.Email == body.Email))
             {
                throw new Exception("El email ya existe en la base de datos.");
@@ -55,6 +56,11 @@ namespace WebApiPersonas.Service
             var persona = new Persona();
 
             (int Cuerpo, string Digito) = DividirDato(body.Run);
+
+            if (_context.Persona.Any(p => p.RunCuerpo == Cuerpo && p.RunDigito== Digito))
+            {
+                throw new Exception("El R.U.T ya existe en la base de datos.");
+            }
 
             persona.RunCuerpo = Cuerpo;
             persona.RunDigito = Digito;
